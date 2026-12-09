@@ -16,6 +16,7 @@ public class Maps.SearchResultMarker : Shumate.Marker {
 
     public signal void create_pin (MarkerData markerdata);
 
+    private static string unknown_text = _("Unknown");
     private Granite.HeaderLabel headerlabel;
     private Gtk.Image icon;
     private Gtk.Popover popover;
@@ -51,8 +52,11 @@ public class Maps.SearchResultMarker : Shumate.Marker {
         Object (
             latitude: place.location.latitude,
             longitude: place.location.longitude,
-            loc_name: place.name ?? _("Unknown"),
-            loc_address: place.street_address ?? _("Unknown"),
+            loc_name: place.name ?? unknown_text,
+            loc_address: "%s, %s, %s".printf (
+                place.street_address ?? place.street ?? unknown_text,
+                place.postal_code ?? unknown_text,
+                place.town ?? unknown_text),
             loc_icon: place.icon.to_string () + "-symbolic"
         );
     }
@@ -108,7 +112,7 @@ public class Maps.SearchResultMarker : Shumate.Marker {
         popover.popdown ();
         var new_marker_data = new MarkerData (latitude, longitude) {
             name = loc_name,
-            comments = loc_address
+            address = loc_address
         };
         create_pin (new_marker_data);
     }
