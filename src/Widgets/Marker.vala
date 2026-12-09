@@ -72,7 +72,8 @@ public class Maps.Marker : Shumate.Marker {
         };
 
         entry_name = new Gtk.Entry () {
-            show_emoji_icon = true
+            show_emoji_icon = true,
+            placeholder_text = _("Eiffel Tower")
         };
 
         var label_location = new Granite.HeaderLabel (_("Location name:")) {
@@ -84,6 +85,7 @@ public class Maps.Marker : Shumate.Marker {
         box_name.append (entry_name);
 
         entry_address = new Gtk.Entry () {
+            placeholder_text = _("5 Avenue Anatole France, 75007 Paris, France"),
             secondary_icon_tooltip_text = _("Clear text")
         };
 
