@@ -17,6 +17,7 @@ public class Maps.MarkerData : Object {
     public double latitude {get; set;}
     public double longitude {get; set;}
     public string name {get; set; default = _("New location");}
+    public string address {get; set; default = "";}
     public string comments {get; set; default = "";}
 
     public MarkerData (double latitude, double longitude) {
@@ -30,6 +31,7 @@ public class Maps.MarkerData : Object {
         latitude = node.get_double_member ("lat");
         longitude = node.get_double_member ("long");
         name = node.get_string_member ("name");
+        address = node.get_string_member ("address");
         comments = node.get_string_member ("comments");
     }
 
@@ -43,6 +45,8 @@ public class Maps.MarkerData : Object {
         builder.add_double_value (longitude);
         builder.set_member_name ("name");
         builder.add_string_value (name);
+        builder.set_member_name ("address");
+        builder.add_string_value (address);
         builder.set_member_name ("comments");
         builder.add_string_value (comments);
         builder.end_object ();

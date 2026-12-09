@@ -67,7 +67,6 @@ public class Maps.Storage : Object {
      * Grab from storage, into a Json.Node we can parse. Insist if necessary
      */
     public Json.Array load () {
-
         var parser = new Json.Parser ();
         var array = new Json.Array ();
 
