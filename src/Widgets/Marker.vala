@@ -18,36 +18,36 @@ public class Maps.Marker : Shumate.Marker {
     public signal void deletion_requested (Shumate.Marker marker);
 
     private Gtk.Popover popover;
-    private Gtk.Entry entry_name;
-    private Gtk.Entry entry_address;
-    private Granite.HyperTextView textview_comments;
+    private Gtk.Entry name_entry;
+    private Gtk.Entry address_entry;
+    private Granite.HyperTextView comments_textview;
 
-    public string loc_name {
+    public string location_name {
         owned get {
-            return entry_name.text.dup ();
+            return name_entry.text.dup ();
         }
         set {
-            entry_name.text = value;
+            name_entry.text = value;
             changed ();
         }
     }
 
-    public string loc_address {
+    public string location_address {
         owned get {
-            return entry_address.text.dup ();
+            return address_entry.text.dup ();
         }
         set {
-            entry_address.text = value;
+            address_entry.text = value;
             changed ();
         }
     }
 
-    public string loc_comments {
+    public string location_comments {
         owned get {
-            return textview_comments.buffer.text.dup ();
+            return comments_textview.buffer.text.dup ();
         }
         set {
-            textview_comments.buffer.text = value;
+            comments_textview.buffer.text = value;
             changed ();
         }
     }
@@ -56,9 +56,9 @@ public class Maps.Marker : Shumate.Marker {
         Object (
             latitude: markerdata.latitude,
             longitude: markerdata.longitude,
-            loc_name: markerdata.name,
-            loc_address: markerdata.address,
-            loc_comments: markerdata.comments
+            location_name: markerdata.name,
+            location_address: markerdata.address,
+            location_comments: markerdata.comments
         );
     }
 
@@ -71,32 +71,32 @@ public class Maps.Marker : Shumate.Marker {
             width_request = 240
         };
 
-        entry_name = new Gtk.Entry () {
+        name_entry = new Gtk.Entry () {
             show_emoji_icon = true,
             placeholder_text = _("What is this location?")
         };
 
-        var label_location = new Granite.HeaderLabel (_("Name:")) {
-            mnemonic_widget = entry_name
+        var name_label = new Granite.HeaderLabel (_("Name:")) {
+            mnemonic_widget = name_entry
         };
 
-        var box_name = new Granite.Box (VERTICAL, NONE);
-        box_name.append (label_location);
-        box_name.append (entry_name);
+        var name_box = new Granite.Box (VERTICAL, NONE);
+        name_box.append (name_label);
+        name_box.append (name_entry);
 
-        entry_address = new Gtk.Entry () {
+        address_entry = new Gtk.Entry () {
             placeholder_text = _("Where is it?")
         };
 
-        var label_address = new Granite.HeaderLabel (_("Address:")) {
-            mnemonic_widget = entry_address
+        var address_label = new Granite.HeaderLabel (_("Address:")) {
+            mnemonic_widget = address_entry
         };
 
-        var box_address = new Granite.Box (VERTICAL, NONE);
-        box_address.append (label_address);
-        box_address.append (entry_address);
+        var address_box = new Granite.Box (VERTICAL, NONE);
+        address_box.append (address_label);
+        address_box.append (address_entry);
 
-        textview_comments = new Granite.HyperTextView () {
+        comments_textview = new Granite.HyperTextView () {
             accepts_tab = false,
             wrap_mode = WORD_CHAR,
             top_margin = 3,
@@ -105,40 +105,40 @@ public class Maps.Marker : Shumate.Marker {
             left_margin = 3,
         };
 
-        var scrolled_comments = new Gtk.ScrolledWindow () {
-            child = textview_comments,
+        var comments_scrolled = new Gtk.ScrolledWindow () {
+            child = comments_textview,
             hscrollbar_policy = NEVER
         };
 
-        var frame_comments = new Gtk.Frame (null) {
-            child = scrolled_comments,
+        var comments_frame = new Gtk.Frame (null) {
+            child = comments_scrolled,
             height_request = 70,
             hexpand = true,
             vexpand = true
         };
 
-        var label_comments = new Granite.HeaderLabel (_("Comments:")) {
-            mnemonic_widget = textview_comments
+        var comments_label = new Granite.HeaderLabel (_("Comments:")) {
+            mnemonic_widget = comments_textview
         };
 
-        var box_comments = new Granite.Box (VERTICAL, NONE);
-        box_comments.append (label_comments);
-        box_comments.append (frame_comments);
+        var comments_box = new Granite.Box (VERTICAL, NONE);
+        comments_box.append (comments_label);
+        comments_box.append (comments_frame);
 
         var delete_button = new Gtk.Button.from_icon_name ("user-trash-symbolic") {
             tooltip_text = _("Delete this location"),
         };
         delete_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
 
-        var box_toolbar = new Granite.Box (HORIZONTAL, HALF) {
+        var toolbar_box = new Granite.Box (HORIZONTAL, HALF) {
             halign = Gtk.Align.START,
         };
-        box_toolbar.append (delete_button);
+        toolbar_box.append (delete_button);
 
-        box.append (box_name);
-        box.append (box_address);
-        box.append (box_comments);
-        box.append (box_toolbar);
+        box.append (name_box);
+        box.append (address_box);
+        box.append (comments_box);
+        box.append (toolbar_box);
 
         popover = new Gtk.Popover () {
             child = box
@@ -156,19 +156,19 @@ public class Maps.Marker : Shumate.Marker {
 
         popover.position = Gtk.PositionType.TOP;
         child = menubutton;
-        textview_comments.grab_focus ();
+        comments_textview.grab_focus ();
 
-        entry_name.bind_property ("text",
+        name_entry.bind_property ("text",
             this, "tooltip-text",
             GLib.BindingFlags.DEFAULT | GLib.BindingFlags.SYNC_CREATE
         );
 
         popover.show.connect (on_show);
-        entry_name.changed.connect (on_changed);
-        entry_name.activate.connect (popover.popdown);
-        entry_address.changed.connect (on_changed);
-        entry_address.activate.connect (popover.popdown);
-        textview_comments.buffer.changed.connect (on_changed);
+        name_entry.changed.connect (on_changed);
+        name_entry.activate.connect (popover.popdown);
+        address_entry.changed.connect (on_changed);
+        address_entry.activate.connect (popover.popdown);
+        comments_textview.buffer.changed.connect (on_changed);
         delete_button.clicked.connect (delete_marker);
     }
 
@@ -188,20 +188,20 @@ public class Maps.Marker : Shumate.Marker {
     }
 
     private void on_show () {
-        // Prevent entry_name from stealing the show by selecting its content
-        entry_name.select_region (-1, -1);
-        textview_comments.grab_focus ();
+        // Prevent name_entry from stealing the show by selecting its content
+        name_entry.select_region (-1, -1);
+        comments_textview.grab_focus ();
     }
 
     public void grab_entry () {
-        entry_name.grab_focus ();
+        name_entry.grab_focus ();
     }
 
     public MarkerData to_markerdata () {
         return new MarkerData (latitude, longitude) {
-            name = loc_name,
-            address = loc_address,
-            comments = loc_comments
+            name = location_name,
+            address = location_address,
+            comments = location_comments
         };
     }
 }
