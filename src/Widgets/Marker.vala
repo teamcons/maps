@@ -19,6 +19,7 @@ public class Maps.Marker : Shumate.Marker {
 
     private Gtk.Popover popover;
     private Gtk.Entry entry_name;
+    private Gtk.Entry entry_address;
     private Granite.HyperTextView textview_comments;
 
     public string loc_name {
@@ -27,6 +28,16 @@ public class Maps.Marker : Shumate.Marker {
         }
         set {
             entry_name.text = value;
+            changed ();
+        }
+    }
+
+    public string loc_address {
+        owned get {
+            return entry_address.text.dup ();
+        }
+        set {
+            entry_address.text = value;
             changed ();
         }
     }
@@ -46,6 +57,7 @@ public class Maps.Marker : Shumate.Marker {
             latitude: markerdata.latitude,
             longitude: markerdata.longitude,
             loc_name: markerdata.name,
+            loc_address: markerdata.address,
             loc_comments: markerdata.comments
         );
     }
@@ -70,6 +82,18 @@ public class Maps.Marker : Shumate.Marker {
         var box_name = new Granite.Box (VERTICAL, NONE);
         box_name.append (label_location);
         box_name.append (entry_name);
+
+        entry_address = new Gtk.Entry () {
+            secondary_icon_tooltip_text = _("Clear text")
+        };
+
+        var label_address = new Granite.HeaderLabel (_("Address:")) {
+            mnemonic_widget = entry_address
+        };
+
+        var box_address = new Granite.Box (VERTICAL, NONE);
+        box_address.append (label_address);
+        box_address.append (entry_address);
 
         textview_comments = new Granite.HyperTextView () {
             accepts_tab = false,
@@ -111,6 +135,7 @@ public class Maps.Marker : Shumate.Marker {
         box_toolbar.append (delete_button);
 
         box.append (box_name);
+        box.append (box_address);
         box.append (box_comments);
         box.append (box_toolbar);
 
@@ -137,11 +162,13 @@ public class Maps.Marker : Shumate.Marker {
             GLib.BindingFlags.DEFAULT | GLib.BindingFlags.SYNC_CREATE
         );
 
+        popover.show.connect (on_show);
         entry_name.changed.connect (on_changed);
+        entry_name.activate.connect (popover.popdown);
+        entry_address.changed.connect (on_entry_changed);
+        entry_address.icon_release.connect (on_clear_clicked);
         textview_comments.buffer.changed.connect (on_changed);
         delete_button.clicked.connect (delete_marker);
-        popover.show.connect (on_show);
-        entry_name.activate.connect (popover.popdown);
     }
 
     public void delete_marker () {
@@ -169,9 +196,23 @@ public class Maps.Marker : Shumate.Marker {
         entry_name.grab_focus ();
     }
 
+    private void on_entry_changed () {
+        if (entry_address.text == "") {
+            entry_address.secondary_icon_name = "";
+            return;
+        }
+
+        entry_address.secondary_icon_name = "edit-clear-symbolic";
+    }
+
+    private void on_clear_clicked () {
+        entry_address.delete_text (0, -1);
+    }
+
     public MarkerData to_markerdata () {
         return new MarkerData (latitude, longitude) {
             name = loc_name,
+            address = loc_address,
             comments = loc_comments
         };
     }
