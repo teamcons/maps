@@ -68,7 +68,7 @@ public class Maps.Marker : Shumate.Marker {
             margin_bottom = 10,
             margin_start = 10,
             margin_end = 10,
-            width_request = 210
+            width_request = 240
         };
 
         entry_name = new Gtk.Entry () {
