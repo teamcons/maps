@@ -73,10 +73,10 @@ public class Maps.Marker : Shumate.Marker {
 
         entry_name = new Gtk.Entry () {
             show_emoji_icon = true,
-            placeholder_text = _("Eiffel Tower")
+            placeholder_text = _("What is this location?")
         };
 
-        var label_location = new Granite.HeaderLabel (_("Location name:")) {
+        var label_location = new Granite.HeaderLabel (_("Name:")) {
             mnemonic_widget = entry_name
         };
 
@@ -85,8 +85,7 @@ public class Maps.Marker : Shumate.Marker {
         box_name.append (entry_name);
 
         entry_address = new Gtk.Entry () {
-            placeholder_text = _("5 Avenue Anatole France, 75007 Paris, France"),
-            secondary_icon_tooltip_text = _("Clear text")
+            placeholder_text = _("Where is it?")
         };
 
         var label_address = new Granite.HeaderLabel (_("Address:")) {
@@ -167,8 +166,6 @@ public class Maps.Marker : Shumate.Marker {
         popover.show.connect (on_show);
         entry_name.changed.connect (on_changed);
         entry_name.activate.connect (popover.popdown);
-        entry_address.changed.connect (on_entry_changed);
-        entry_address.icon_release.connect (on_clear_clicked);
         entry_address.activate.connect (popover.popdown);
         textview_comments.buffer.changed.connect (on_changed);
         delete_button.clicked.connect (delete_marker);
@@ -197,19 +194,6 @@ public class Maps.Marker : Shumate.Marker {
 
     public void grab_entry () {
         entry_name.grab_focus ();
-    }
-
-    private void on_entry_changed () {
-        if (entry_address.text == "") {
-            entry_address.secondary_icon_name = "";
-            return;
-        }
-
-        entry_address.secondary_icon_name = "edit-clear-symbolic";
-    }
-
-    private void on_clear_clicked () {
-        entry_address.delete_text (0, -1);
     }
 
     public MarkerData to_markerdata () {
