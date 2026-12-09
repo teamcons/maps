@@ -166,6 +166,7 @@ public class Maps.Marker : Shumate.Marker {
         popover.show.connect (on_show);
         entry_name.changed.connect (on_changed);
         entry_name.activate.connect (popover.popdown);
+        entry_address.changed.connect (popover.popdown);
         entry_address.activate.connect (popover.popdown);
         textview_comments.buffer.changed.connect (on_changed);
         delete_button.clicked.connect (delete_marker);
